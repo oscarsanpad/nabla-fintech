@@ -8,10 +8,10 @@ export default function Home() {
         Cobros con QR CoDi para cafeterías, restaurantes y negocios con menú.
       </p>
       <Link
-        href="/prueba"
+        href="/login"
         className="rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700"
       >
-        Ir a la prueba de cobro
+        Entrar
       </Link>
       <p className="text-xs opacity-50">
         Proyecto independiente para el Hackatón México 2026. No es un producto oficial de
