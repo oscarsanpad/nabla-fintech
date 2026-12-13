@@ -5,8 +5,10 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { coincide } from "@/lib/busqueda";
 import { formatoPesos } from "@/lib/dinero";
 import type { Canal, Producto } from "@/lib/tipos";
+import { Buscador } from "../buscador";
 import { cobrar } from "./acciones";
 
 export function CobrarCliente({ productos }: { productos: Producto[] }) {
@@ -18,6 +20,14 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
   const [cobradoPor, setCobradoPor] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pendiente, startTransition] = useTransition();
+  const [busqueda, setBusqueda] = useState("");
+
+  // Solo cambia QUÉ productos se ven. El carrito (y el total de abajo)
+  // siempre usa la lista completa, así que filtrar no borra cantidades.
+  const visibles = useMemo(
+    () => productos.filter((p) => coincide(p.nombre, busqueda)),
+    [productos, busqueda],
+  );
 
   const { articulos, totalCentavos } = useMemo(() => {
     let articulos = 0;
@@ -72,8 +82,18 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
     <main className="flex flex-col pb-36">
       <h1 className="px-4 pt-5 pb-2 text-2xl font-bold">Cobrar</h1>
 
+      <div className="px-4 pb-2">
+        <Buscador valor={busqueda} alCambiar={setBusqueda} />
+      </div>
+
+      {visibles.length === 0 && (
+        <p className="px-4 py-8 text-center text-sm text-neutral-500">
+          No hay productos que coincidan con “{busqueda.trim()}”.
+        </p>
+      )}
+
       <ul className="divide-y divide-neutral-200">
-        {productos.map((p) => {
+        {visibles.map((p) => {
           const n = carrito[p.id] ?? 0;
           return (
             <li key={p.id} className="flex items-center gap-3 px-4 py-3">

@@ -2,8 +2,10 @@
 // Pantalla del catálogo (corre en el navegador). Las acciones de guardar
 // corren en el servidor (ver acciones.ts).
 import { useState, useTransition } from "react";
+import { coincide } from "@/lib/busqueda";
 import { centavosATexto, formatoPesos, pesosTextoACentavos } from "@/lib/dinero";
 import type { Producto } from "@/lib/tipos";
+import { Buscador } from "../buscador";
 import { cambiarActivo, crearProducto, editarProducto } from "./acciones";
 
 function ordenar(lista: Producto[]) {
@@ -21,6 +23,11 @@ export function CatalogoCliente({
 }) {
   const [productos, setProductos] = useState(() => ordenar(productosIniciales));
   const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [busqueda, setBusqueda] = useState("");
+
+  // El producto que se está editando nunca se esconde, para no perder lo escrito.
+  const visibles = productos.filter((p) => p.id === editandoId || coincide(p.nombre, busqueda));
+  const filtrando = busqueda.trim() !== "";
 
   function reemplazar(p: Producto) {
     setProductos((lista) => ordenar([...lista.filter((x) => x.id !== p.id), p]));
@@ -46,14 +53,20 @@ export function CatalogoCliente({
 
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-          Productos ({productos.length})
+          Productos ({filtrando ? `${visibles.length} de ${productos.length}` : productos.length})
         </h2>
+        {productos.length > 0 && <Buscador valor={busqueda} alCambiar={setBusqueda} />}
         {productos.length === 0 && (
           <p className="rounded-xl border border-dashed border-neutral-300 p-6 text-center text-sm text-neutral-500">
             Aún no hay productos. Agrega el primero arriba.
           </p>
         )}
-        {productos.map((p) =>
+        {productos.length > 0 && visibles.length === 0 && (
+          <p className="py-6 text-center text-sm text-neutral-500">
+            No hay productos que coincidan con “{busqueda.trim()}”.
+          </p>
+        )}
+        {visibles.map((p) =>
           editandoId === p.id ? (
             <FormularioProducto
               key={p.id}
