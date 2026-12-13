@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Nabla Pay",
-  description: "Cobros con QR CoDi para negocios con menú o catálogo.",
+  description: "Cobra con QR CoDi en tu negocio: pedido, pago y ticket digital.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

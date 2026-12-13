@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { LogoNabla } from "@/components/logo-nabla";
 import { createSupabasePublicClient } from "@/lib/supabase/publico";
 import { formatoPesos } from "@/lib/dinero";
 import type { TicketPublico } from "@/lib/tipos";
@@ -110,7 +111,10 @@ export default async function TicketPage({ params }: { params: Promise<{ token: 
               ID de transacción: <span className="font-mono">{t.pey_transaction_id}</span>
             </p>
           )}
-          <p className="mt-2 text-neutral-400">Generado con Nabla Pay</p>
+          <p className="mt-2 flex items-center gap-1 text-neutral-400">
+            <LogoNabla tamano={12} className="opacity-60" />
+            Generado con Nabla Pay
+          </p>
         </footer>
       </article>
 

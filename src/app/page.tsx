@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { LogoNabla } from "@/components/logo-nabla";
 
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
-      <h1 className="text-4xl font-bold">Nabla Pay</h1>
+      <div className="flex flex-col items-center">
+        <LogoNabla tamano={88} className="mb-3" />
+        <h1 className="text-4xl font-bold">Nabla Pay</h1>
+      </div>
       <p className="opacity-80">
         Cobros con QR CoDi para cafeterías, restaurantes y negocios con menú.
       </p>
