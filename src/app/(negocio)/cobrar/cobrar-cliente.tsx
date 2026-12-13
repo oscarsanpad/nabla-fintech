@@ -69,7 +69,7 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
   }
 
   return (
-    <main className="flex flex-col pb-32">
+    <main className="flex flex-col pb-36">
       <h1 className="px-4 pt-5 pb-2 text-2xl font-bold">Cobrar</h1>
 
       <ul className="divide-y divide-neutral-200">
@@ -87,7 +87,7 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
                   aria-label={`Quitar un ${p.nombre}`}
                   onClick={() => cambiar(p.id, -1)}
                   disabled={n === 0}
-                  className="h-10 w-10 rounded-full border border-neutral-300 text-xl font-bold disabled:opacity-30"
+                  className="h-11 w-11 rounded-full border border-neutral-300 text-xl font-bold disabled:opacity-30"
                 >
                   −
                 </button>
@@ -96,7 +96,7 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
                   type="button"
                   aria-label={`Agregar un ${p.nombre}`}
                   onClick={() => cambiar(p.id, 1)}
-                  className="h-10 w-10 rounded-full bg-emerald-600 text-xl font-bold text-white"
+                  className="h-11 w-11 rounded-full bg-emerald-600 text-xl font-bold text-white"
                 >
                   +
                 </button>
@@ -107,7 +107,7 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
       </ul>
 
       {/* Barra fija inferior con el total en vivo */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="flex-1">
             <p className="text-sm text-neutral-600">
@@ -140,7 +140,7 @@ export function CobrarCliente({ productos }: { productos: Producto[] }) {
             aria-modal="true"
             aria-label="Confirmar cobro"
             onClick={(e) => e.stopPropagation()}
-            className="flex w-full max-w-xl flex-col gap-4 rounded-t-2xl bg-white p-5 pb-8"
+            className="flex max-h-[90dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-t-2xl bg-white p-5 pb-[max(2rem,env(safe-area-inset-bottom))]"
           >
             <div className="flex items-baseline justify-between">
               <h2 className="text-lg font-bold">Confirmar cobro</h2>

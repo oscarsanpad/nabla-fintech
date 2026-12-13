@@ -6,7 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 // Rutas que solo puede ver un negocio con sesión iniciada.
-const RUTAS_PROTEGIDAS = ["/cobrar", "/catalogo", "/api/ordenes"];
+const RUTAS_PROTEGIDAS = ["/cobrar", "/catalogo", "/panel", "/api/ordenes"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -61,8 +61,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // No corre en archivos estáticos ni en el webhook de pey (pey no tiene sesión).
+  // No corre en archivos estáticos, ni en el webhook de pey (pey no tiene sesión),
+  // ni en /ticket (página pública para el cliente; no usa sesión).
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|api/webhooks|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/webhooks|ticket/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

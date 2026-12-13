@@ -13,6 +13,13 @@ export function OrdenQr({ orden, items }: { orden: Orden; items: OrdenItem[] }) 
   const [pagadaEn, setPagadaEn] = useState<string | null>(orden.pagada_en);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [ahora, setAhora] = useState(() => Date.now());
+  // URL completa del ticket. Se arma en el navegador con window.location.origin
+  // (no hace falta una variable de entorno con el dominio).
+  const [ticketUrl, setTicketUrl] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- window solo existe en el navegador
+    setTicketUrl(`${window.location.origin}/ticket/${orden.ticket_token}`);
+  }, [orden.ticket_token]);
 
   // Dibuja el QR a partir del texto que devolvió pey (qrString).
   useEffect(() => {
@@ -70,6 +77,31 @@ export function OrdenQr({ orden, items }: { orden: Orden; items: OrdenItem[] }) 
             <p className="text-sm opacity-90">
               {new Date(pagadaEn).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}
             </p>
+          )}
+          <p className="text-sm opacity-90">
+            Folio <span className="font-mono font-semibold tracking-widest">{orden.folio}</span>
+          </p>
+          {ticketUrl && (
+            <div className="mt-2 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+              <a
+                href={ticketUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl bg-white py-3 text-lg font-semibold text-emerald-700"
+              >
+                Ver ticket
+              </a>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `Tu ticket de ${formatoPesos(orden.total_centavos)} (folio ${orden.folio}): ${ticketUrl}`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl border-2 border-white py-3 text-lg font-semibold text-white"
+              >
+                Compartir por WhatsApp
+              </a>
+            </div>
           )}
         </section>
       ) : estado === "expirada" ? (

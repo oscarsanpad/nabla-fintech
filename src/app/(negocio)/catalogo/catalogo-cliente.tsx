@@ -114,7 +114,7 @@ function FilaProducto({
         <button
           type="button"
           onClick={alEditar}
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm font-medium hover:bg-neutral-50"
+          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm font-medium hover:bg-neutral-50"
         >
           Editar
         </button>
@@ -129,7 +129,7 @@ function FilaProducto({
               else setError(r.error);
             })
           }
-          className={`rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-60 ${
+          className={`rounded-lg px-3 py-2.5 text-sm font-medium disabled:opacity-60 ${
             producto.activo
               ? "border border-red-200 text-red-700 hover:bg-red-50"
               : "bg-emerald-600 text-white hover:bg-emerald-700"
@@ -220,7 +220,7 @@ function FormularioProducto({
         <button
           type="submit"
           disabled={pendiente}
-          className="flex-1 rounded-lg bg-emerald-600 py-2 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="flex-1 rounded-lg bg-emerald-600 py-3 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
         >
           {pendiente ? "Guardando…" : textoBoton}
         </button>
@@ -228,7 +228,7 @@ function FormularioProducto({
           <button
             type="button"
             onClick={alCancelar}
-            className="rounded-lg border border-neutral-300 bg-white px-4 py-2"
+            className="rounded-lg border border-neutral-300 bg-white px-4 py-3"
           >
             Cancelar
           </button>
